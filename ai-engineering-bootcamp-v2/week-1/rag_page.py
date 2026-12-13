@@ -99,7 +99,8 @@ with ask_tab:
                 st.warning(answer["answer"])
             else:
                 st.success(answer["answer"])
-                st.markdown("**Citations:** " + ", ".join(f"`{c}`" for c in answer["citations"]))
+                st.markdown("**Citations**")
+                st.code("\n".join(answer["citations"]) or "(none)", language=None)
             c1, c2, c3, c4 = st.columns(4)
             c1.metric("Tokens", data["tokens_used"])
             c2.metric("Latency", f"{data['latency_ms']} ms")
